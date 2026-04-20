@@ -7,6 +7,11 @@ import { bookingResolver } from './features/booking/booking.resolver';
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
+    redirectTo: 'home'
+  },
+  {
+    path: 'home',
     loadComponent: () =>
       import('./features/home/home.component').then(m => m.HomeComponent),
   },
@@ -22,7 +27,7 @@ export const routes: Routes = [
           ),
       },
       {
-        path: ':code',
+        path: ':pnr',
         loadComponent: () =>
           import('./features/booking/booking-detail/booking-detail.component').then(
             m => m.BookingDetailComponent

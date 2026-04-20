@@ -6,7 +6,7 @@
   &__title {
     font-size: 1.75rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--c-text);
     margin-bottom: 1.5rem;
   }
 
@@ -20,17 +20,13 @@
     grid-column: 1 / -1;
     text-align: center;
     padding: 3rem;
-    color: #777;
+    color: var(--c-text-muted);
   }
+}
 
-  &__cta {
-    display: inline-block;
-    margin-top: 1rem;
-    padding: 0.65rem 1.5rem;
-    background: #e2001a;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-  }
+.cta-btn {
+  background-color: var(--c-primary) !important;
+  color: var(--c-accent) !important;
+  font-weight: 700;
+  margin-top: 1rem;
 }

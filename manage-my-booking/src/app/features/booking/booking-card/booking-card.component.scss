@@ -1,84 +1,51 @@
 .booking-card {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
-  padding: 1.25rem 1.5rem;
   cursor: pointer;
   transition: box-shadow 0.2s, transform 0.1s;
-  border-left: 4px solid transparent;
+  border-left: 4px solid var(--c-primary) !important;
+  background: var(--c-surface) !important;
 
   &:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
     transform: translateY(-2px);
   }
+}
 
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
-  }
+.status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  display: inline-block;
 
-  &__code {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    letter-spacing: 1px;
-  }
+  &--confirmed  { background: var(--c-success-bg); color: var(--c-success); }
+  &--pending    { background: var(--c-warning-bg);  color: var(--c-warning); }
+  &--cancelled  { background: var(--c-error-bg);    color: var(--c-error); }
+  &--checked-in { background: var(--c-info-bg);     color: var(--c-info); }
+}
 
-  &__status {
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
+.route {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
 
-    &--confirmed   { background: #e8f5e9; color: #2e7d32; }
-    &--pending     { background: #fff3e0; color: #e65100; }
-    &--cancelled   { background: #ffebee; color: #c62828; }
-    &--checked-in  { background: #e3f2fd; color: #1565c0; }
-  }
+.arrow { color: var(--c-text-muted); }
 
-  &__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    margin-bottom: 1rem;
-  }
+.meta {
+  font-size: 0.85rem;
+  color: var(--c-text-muted);
+  margin: 0.2rem 0;
+}
 
-  &__route {
-    font-size: 1.05rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: #333;
-  }
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c-text);
+}
 
-  &__arrow {
-    color: #e2001a;
-  }
-
-  &__date, &__passengers {
-    font-size: 0.85rem;
-    color: #777;
-  }
-
-  &__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid #f0f0f0;
-    padding-top: 0.75rem;
-  }
-
-  &__price {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #e2001a;
-  }
-
-  &__link {
-    font-size: 0.85rem;
-    color: #555;
-  }
+.link {
+  font-size: 0.85rem;
+  color: var(--c-text-muted);
 }

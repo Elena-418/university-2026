@@ -25,7 +25,7 @@ export interface Passenger {
 
 export interface Booking {
   readonly id: string;
-  readonly code: string; // PNR
+  readonly pnr: string;
   flights: Flight[];
   passengers: Passenger[];
   status: BookingStatus;

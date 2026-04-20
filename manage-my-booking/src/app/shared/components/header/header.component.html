@@ -1,0 +1,9 @@
+<mat-toolbar class="toolbar">
+  <a routerLink="/" class="logo-link">
+    <img src="/assets/vueling-logo.svg" alt="Vueling" width="100" />
+    <span>ManageMyBooking</span>
+  </a>
+  <span class="spacer"></span>
+  <a routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{ exact: true }" mat-button>Home</a>
+  <a routerLink="/booking" routerLinkActive="nav-active" mat-button>Mis Reservas</a>
+</mat-toolbar>

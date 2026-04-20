@@ -1,13 +1,13 @@
 // Ejercicio 1.6: Async/Await
 
-import { Booking, Passenger } from '@models/booking.model';
+import { Booking } from '@models/booking.model';
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
 const mockBookings: Booking[] = [
   {
     id: 'abc123',
-    code: 'ABC123',
+    pnr: 'ABC123',
     flights: [
       {
         flightNumber: 'VY1234',
@@ -35,37 +35,15 @@ const mockBookings: Booking[] = [
   },
 ];
 
-export async function fetchBooking(code: string): Promise<Booking> {
+export async function fetchBooking(pnr: string): Promise<Booking> {
   await delay(500);
-  const booking = mockBookings.find(b => b.code === code);
+  const booking = mockBookings.find(b => b.pnr === pnr);
   if (!booking) {
-    throw new Error(`Booking with code ${code} not found`);
+    throw new Error(`Booking with pnr ${pnr} not found`);
   }
   return booking;
 }
 
-export async function fetchPassengers(bookingCode: string): Promise<Passenger[]> {
-  await delay(300);
-  const booking = mockBookings.find(b => b.code === bookingCode);
-  if (!booking) {
-    throw new Error(`Booking with code ${bookingCode} not found`);
-  }
-  return booking.passengers;
-}
-
-export async function getCompleteBookingData(code: string): Promise<{ booking: Booking; passengers: Passenger[] }> {
-  try {
-    const booking = await fetchBooking(code);
-    const passengers = await fetchPassengers(code);
-    return { booking, passengers };
-  } catch (error) {
-    console.error('Error fetching booking data:', error);
-    throw error;
-  } finally {
-    console.log(`getCompleteBookingData finished for code: ${code}`);
-  }
-}
-
-export async function fetchMultipleBookings(codes: string[]): Promise<Booking[]> {
-  return Promise.all(codes.map(code => fetchBooking(code)));
+export async function fetchMultipleBookings(pnrs: string[]): Promise<Booking[]> {
+  return Promise.all(pnrs.map(pnr => fetchBooking(pnr)));
 }

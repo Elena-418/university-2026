@@ -3,86 +3,42 @@
   margin: 4rem auto;
   padding: 0 1rem;
 
-  &__hero {
+  &__intro {
     text-align: center;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
 
   &__title {
     font-size: 2rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--c-text);
     margin: 0 0 0.5rem;
   }
 
   &__subtitle {
-    color: #555;
-    font-size: 1rem;
+    color: var(--c-text-muted);
     margin: 0;
   }
 
-  &__form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    background: #fff;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  &__card {
+    background: var(--c-surface) !important;
   }
+}
 
-  &__field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
 
-  &__label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #333;
-  }
+.full-width { width: 100%; }
 
-  &__input {
-    padding: 0.65rem 0.9rem;
-    border: 1.5px solid #d0d0d0;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.2s;
-
-    &:focus {
-      outline: none;
-      border-color: #e2001a;
-    }
-
-    &--error {
-      border-color: #d32f2f;
-    }
-  }
-
-  &__error {
-    font-size: 0.8rem;
-    color: #d32f2f;
-  }
-
-  &__button {
-    padding: 0.75rem;
-    background-color: #e2001a;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-
-    &:hover:not(:disabled) {
-      background-color: #b5001a;
-    }
-
-    &:disabled {
-      background-color: #ccc;
-      cursor: not-allowed;
-    }
-  }
+.submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  background-color: var(--c-primary) !important;
+  color: var(--c-accent) !important;
+  font-weight: 700;
+  padding: 1.5rem 0;
 }

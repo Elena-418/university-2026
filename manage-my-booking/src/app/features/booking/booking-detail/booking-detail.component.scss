@@ -7,73 +7,61 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
 
   &__code {
     font-size: 1.75rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--c-text);
     margin: 0;
-  }
-
-  &__status {
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 0.3rem 0.9rem;
-    border-radius: 20px;
-
-    &--confirmed   { background: #e8f5e9; color: #2e7d32; }
-    &--pending     { background: #fff3e0; color: #e65100; }
-    &--cancelled   { background: #ffebee; color: #c62828; }
-    &--checked-in  { background: #e3f2fd; color: #1565c0; }
-  }
-
-  &__section {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(0,0,0,.07);
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1.25rem;
-
-    h3 {
-      margin: 0 0 1rem;
-      font-size: 1rem;
-      color: #555;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-  }
-
-  &__flight, &__passenger {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 0.95rem;
-    color: #333;
-
-    &:last-child { border-bottom: none; }
-  }
-
-  &__flight-num {
-    font-weight: 700;
-    color: #e2001a;
   }
 
   &__total {
     font-size: 1.25rem;
     text-align: right;
     padding: 1rem 0;
-    color: #333;
-
-    strong { color: #e2001a; }
+    color: var(--c-text);
+    strong { font-weight: 700; }
   }
 
   &__not-found {
     text-align: center;
     padding: 3rem;
-    color: #777;
+    color: var(--c-text-muted);
   }
 }
+
+.section {
+  background: var(--c-surface) !important;
+  margin-bottom: 1.25rem;
+}
+
+.status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  display: inline-block;
+
+  &--confirmed  { background: var(--c-success-bg); color: var(--c-success); }
+  &--pending    { background: var(--c-warning-bg);  color: var(--c-warning); }
+  &--cancelled  { background: var(--c-error-bg);    color: var(--c-error); }
+  &--checked-in { background: var(--c-info-bg);     color: var(--c-info); }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  color: var(--c-text);
+}
+
+.flight-num {
+  font-weight: 700;
+  color: var(--c-accent);
+}
+
+mat-divider:last-child { display: none; }

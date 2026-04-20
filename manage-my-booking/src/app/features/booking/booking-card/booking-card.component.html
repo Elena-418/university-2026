@@ -1,0 +1,27 @@
+<mat-card class="booking-card" [routerLink]="['/booking', booking.pnr]">
+  <mat-card-header>
+    <mat-card-title>{{ booking.pnr }}</mat-card-title>
+    <mat-card-subtitle>
+      <span class="status status--{{ booking.status }}">
+        {{ booking.status | bookingStatus }}
+      </span>
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    @if (booking.flights.length > 0) {
+      <p class="route">
+        <strong>{{ booking.flights[0].origin }}</strong>
+        <span class="arrow">→</span>
+        <strong>{{ booking.flights[0].destination }}</strong>
+      </p>
+      <p class="meta">{{ booking.flights[0].departureDate | date: 'dd MMM yyyy, HH:mm' : '' : 'es' }}</p>
+    }
+    <p class="meta">{{ booking.passengers.length }} pasajero{{ booking.passengers.length !== 1 ? 's' : '' }}</p>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <span class="price">{{ booking.totalPrice | currency: 'EUR' : 'symbol' }}</span>
+    <span class="link">Ver detalle →</span>
+  </mat-card-actions>
+</mat-card>

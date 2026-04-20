@@ -7,6 +7,6 @@ import { BookingService } from '@core/services/booking.service';
 
 export const bookingResolver: ResolveFn<Booking | undefined> = (route) => {
   const bookingService = inject(BookingService);
-  const code = route.paramMap.get('code') ?? '';
-  return bookingService.getByCode(code);
+  const pnr = route.paramMap.get('pnr') ?? '';
+  return bookingService.getByPnr(pnr);
 };

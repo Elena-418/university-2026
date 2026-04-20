@@ -1,0 +1,50 @@
+<div class="detail">
+  @if (booking) {
+    <div class="detail__header">
+      <h2 class="detail__code">Reserva {{ booking.pnr }}</h2>
+      <span class="status status--{{ booking.status }}">
+        {{ booking.status | bookingStatus }}
+      </span>
+    </div>
+
+    <mat-card class="section">
+      <mat-card-header>
+        <mat-card-title>Vuelos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @for (flight of booking.flights; track flight.flightNumber) {
+          <div class="row">
+            <span class="flight-num">{{ flight.flightNumber }}</span>
+            <span>{{ flight.origin }} → {{ flight.destination }}</span>
+            <span>{{ flight.departureDate | date: 'dd/MM/yyyy HH:mm' }}</span>
+            <span>{{ flightDuration(flight) | flightDuration }}</span>
+            <span>{{ flight.price | currency: 'EUR' : 'symbol' }}</span>
+          </div>
+          <mat-divider />
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="section">
+      <mat-card-header>
+        <mat-card-title>Pasajeros</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @for (p of booking.passengers; track p.id) {
+          <div class="row">
+            <span>{{ p.firstName }} {{ p.lastName }}</span>
+            <span>{{ p.email }}</span>
+            <span>{{ p.documentType | uppercase }}: {{ p.documentNumber }}</span>
+          </div>
+          <mat-divider />
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <div class="detail__total">
+      Total: <strong>{{ booking.totalPrice | currency: 'EUR' : 'symbol' }}</strong>
+    </div>
+  } @else {
+    <p class="detail__not-found">Reserva no encontrada.</p>
+  }
+</div>

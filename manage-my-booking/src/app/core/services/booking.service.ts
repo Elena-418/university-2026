@@ -1,24 +1,15 @@
 // Ejercicio 1.4 + 2.5: BookingService (Angular Injectable)
 
 import { Injectable } from '@angular/core';
-import { Booking, BookingStatus } from '@models/booking.model';
-import { CreateBookingDto } from '@models/booking.dto';
-import {
-  getConfirmedBookings,
-  calculateTotalRevenue,
-  getPassengerEmails,
-  findMostExpensiveBooking,
-  groupBookingsByStatus,
-  hasMinorPassengers,
-} from '@core/booking.utils';
-import { fetchBooking, fetchMultipleBookings } from './api.mock';
+import { Booking } from '@models/booking.model';
+import { fetchBooking } from './api.mock';
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {
   private _items: Booking[] = [
     {
       id: 'abc123',
-      code: 'ABC123',
+      pnr: 'ABC123',
       flights: [
         {
           flightNumber: 'VY1234',
@@ -46,7 +37,7 @@ export class BookingService {
     },
     {
       id: 'def456',
-      code: 'DEF456',
+      pnr: 'DEF456',
       flights: [
         {
           flightNumber: 'VY5678',
@@ -83,78 +74,16 @@ export class BookingService {
     },
   ];
 
-  // --- CRUD ---
-
   getAll(): Booking[] {
     return this._items;
   }
 
-  async getByCode(code: string): Promise<Booking | undefined> {
+  async getByPnr(pnr: string): Promise<Booking | undefined> {
     try {
-      return await fetchBooking(code);
+      return await fetchBooking(pnr);
     } catch {
-      return this._items.find(b => b.code === code);
+      return this._items.find(b => b.pnr === pnr);
     }
   }
 
-  async create(data: CreateBookingDto): Promise<Booking> {
-    const booking: Booking = {
-      ...data,
-      id: this.generateId(),
-      code: this.generatePNR(),
-      createdAt: new Date(),
-    };
-    this._items = [...this._items, booking];
-    return booking;
-  }
-
-  async cancel(code: string): Promise<Booking | undefined> {
-    const booking = this._items.find(b => b.code === code);
-    if (!booking) return undefined;
-    const updated: Booking = { ...booking, status: 'cancelled' as BookingStatus };
-    this._items = this._items.map(b => (b.code === code ? updated : b));
-    return updated;
-  }
-
-  // --- Funciones de dominio reutilizadas de M1 ---
-
-  getConfirmed(): Booking[] {
-    return getConfirmedBookings(this._items);
-  }
-
-  totalRevenue(): number {
-    return calculateTotalRevenue(this._items);
-  }
-
-  passengerEmails(code: string): string[] {
-    const booking = this._items.find(b => b.code === code);
-    return booking ? getPassengerEmails(booking) : [];
-  }
-
-  mostExpensive(): Booking | undefined {
-    return findMostExpensiveBooking(this._items);
-  }
-
-  byStatus() {
-    return groupBookingsByStatus(this._items);
-  }
-
-  hasMinors(code: string): boolean {
-    const booking = this._items.find(b => b.code === code);
-    return booking ? hasMinorPassengers(booking) : false;
-  }
-
-  fetchMultiple(codes: string[]): Promise<Booking[]> {
-    return fetchMultipleBookings(codes);
-  }
-
-  // --- Helpers privados ---
-
-  private generateId(): string {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
-  }
-
-  private generatePNR(): string {
-    return Math.random().toString(36).slice(2, 8).toUpperCase();
-  }
 }

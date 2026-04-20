@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$yellow-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+:root {
+  --c-primary:      #FFD100;
+  --c-primary-dark: #d4ac00;
+  --c-accent:       #1a1a1a;
+  --c-bg:           #FFFEF5;
+  --c-surface:      #ffffff;
+  --c-text:         #1a1a1a;
+  --c-text-muted:   #555555;
+  --c-border:       #d0d0d0;
+
+  --c-success-bg:   #d4edda;
+  --c-success:      #1e7e34;
+  --c-info-bg:      #d1ecf1;
+  --c-info:         #0c5460;
+  --c-error-bg:     #f8d7da;
+  --c-error:        #842029;
+  --c-warning-bg:   #fff3cd;
+  --c-warning:      #664d03;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
