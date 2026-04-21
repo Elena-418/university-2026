@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '@core/services/auth.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -25,8 +26,9 @@ export class HomeComponent {
 
   async onSearch(): Promise<void> {
     if (this.pnr && this.email) {
-      await this.auth.login(this.pnr, this.email);
-      this.router.navigate(['/booking', this.pnr.toUpperCase()]);
+      this.auth.login(this.pnr, this.email).pipe(
+        take(1)
+      ).subscribe(() => this.router.navigate(['/booking', this.pnr.toUpperCase()]));
     }
   }
 }

@@ -1,13 +1,15 @@
 import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
 
 const TOKEN_KEY = 'auth_token';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  async login(pnr: string, email: string): Promise<void> {
+  login(pnr: string, email: string): Observable<string> {
     const token = btoa(JSON.stringify({ pnr: pnr.toUpperCase(), email }));
     localStorage.setItem(TOKEN_KEY, token);
+    return of(token)
   }
 
   isAuthenticated(): boolean {

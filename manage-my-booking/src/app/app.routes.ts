@@ -3,6 +3,9 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '@core/guards/auth.guard';
 import { bookingResolver } from './features/booking/booking.resolver';
+import { HomeComponent } from './features/home/home.component';
+import { HomeLayoutComponent } from '@shared/layouts/home-layout/home-layout.component';
+import { BookingLayoutComponent } from '@shared/layouts/booking-layout/booking-layout.component';
 
 export const routes: Routes = [
   {
@@ -12,19 +15,27 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    loadComponent: () =>
-      import('./features/home/home.component').then(m => m.HomeComponent),
-  },
-  {
-    path: 'booking',
-    canActivate: [authGuard],
+    component: HomeLayoutComponent,
     children: [
       {
         path: '',
         loadComponent: () =>
-          import('./features/booking/booking-list/booking-list.component').then(
-            m => m.BookingListComponent
-          ),
+          import('./features/home/home.component').then(m => m.HomeComponent),
+      }
+    ]
+    
+  },
+  {
+    path: 'booking',
+    component: BookingLayoutComponent,
+    canActivate: [authGuard],
+    children:[
+      {
+        path: '',
+        loadComponent: () =>
+              import('./features/booking/booking-list/booking-list.component').then(
+                m => m.BookingListComponent
+              ),
       },
       {
         path: ':pnr',
@@ -34,9 +45,8 @@ export const routes: Routes = [
           ),
         resolve: { booking: bookingResolver },
       },
-    ],
-  },
-  {
+    ]
+  },{
     path: '**',
     loadComponent: () =>
       import('./shared/components/not-found/not-found.component').then(
