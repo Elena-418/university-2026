@@ -12,14 +12,13 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "esModuleInterop": true,
-    "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
     "baseUrl": "./",
     "paths": {
-      "@models/*": ["src/app/models/*"],
+      "@models/*": ["src/app/core/models/*"],
       "@core/*": ["src/app/core/*"],
       "@shared/*": ["src/app/shared/*"]
     }
