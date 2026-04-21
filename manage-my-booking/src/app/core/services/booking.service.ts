@@ -1,8 +1,8 @@
 // Ejercicio 1.4 + 2.5: BookingService (Angular Injectable)
 
 import { Injectable } from '@angular/core';
-import { Booking } from '@models/booking.model';
-import { fetchBooking } from './api.mock';
+import { Booking } from '@core/models/booking.model';
+import { delay, Observable, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {
@@ -74,16 +74,16 @@ export class BookingService {
     },
   ];
 
-  getAll(): Booking[] {
-    return this._items;
+  getAll(): Observable<Booking[]> {
+    return of(this._items).pipe(
+      delay(1000)
+    );
   }
 
-  async getByPnr(pnr: string): Promise<Booking | undefined> {
-    try {
-      return await fetchBooking(pnr);
-    } catch {
-      return this._items.find(b => b.pnr === pnr);
-    }
+  getByPnr(pnr: string): Observable<Booking | undefined> {
+    return of(this._items.find(b => b.pnr === pnr)).pipe(
+      delay(1000)
+    );
   }
 
 }

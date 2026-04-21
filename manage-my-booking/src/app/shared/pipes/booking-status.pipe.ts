@@ -1,7 +1,7 @@
 // Ejercicio 2.6: BookingStatusPipe
 
 import { Pipe, PipeTransform } from '@angular/core';
-import { BookingStatus } from '@models/booking.model';
+import { BookingStatus } from '@core/models/booking.model';
 
 const STATUS_LABELS: Record<BookingStatus, string> = {
   confirmed: 'Confirmada',

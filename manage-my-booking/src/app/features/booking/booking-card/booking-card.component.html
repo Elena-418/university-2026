@@ -1,4 +1,4 @@
-<mat-card class="booking-card" [routerLink]="['/booking', booking.pnr]">
+<mat-card class="booking-card" (click)="goToBooking()">
   <mat-card-header>
     <mat-card-title>{{ booking.pnr }}</mat-card-title>
     <mat-card-subtitle>
@@ -15,7 +15,7 @@
         <span class="arrow">→</span>
         <strong>{{ booking.flights[0].destination }}</strong>
       </p>
-      <p class="meta">{{ booking.flights[0].departureDate | date: 'dd MMM yyyy, HH:mm' : '' : 'es' }}</p>
+      <p class="meta">{{ booking.flights[0].departureDate | date: 'dd MMM yyyy, HH:mm' }}</p>
     }
     <p class="meta">{{ booking.passengers.length }} pasajero{{ booking.passengers.length !== 1 ? 's' : '' }}</p>
   </mat-card-content>

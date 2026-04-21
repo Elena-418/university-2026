@@ -1,14 +1,18 @@
 <div class="booking-list">
   <h2 class="booking-list__title">Mis Reservas</h2>
-
-  <div class="booking-list__grid">
-    @for (booking of bookings; track booking.id) {
-      <app-booking-card [booking]="booking" />
-    } @empty {
-      <div class="booking-list__empty">
-        <p>No tienes reservas activas.</p>
-        <a href="/" mat-flat-button class="cta-btn">Buscar reserva</a>
-      </div>
-    }
-  </div>
+  @if(loading()) {
+    <mat-spinner></mat-spinner>
+  } @else {
+    <app-booking-search/>
+    <div class="booking-list__grid">
+      @for (booking of bookings(); track booking.pnr) {
+        <app-booking-card [booking]="booking" />
+      } @empty {
+        <div class="booking-list__empty">
+          <p>No tienes reservas activas.</p>
+          <a href="/" mat-flat-button class="cta-btn">Buscar reserva</a>
+        </div>
+      }
+    </div>
+  }
 </div>

@@ -1,6 +1,6 @@
 // Ejercicio 1.5: Array Methods
 
-import { Booking, BookingStatus } from '@models/booking.model';
+import { Booking, BookingStatus } from '@core/models/booking.model';
 
 export function getConfirmedBookings(bookings: Booking[]): Booking[] {
   return bookings.filter(b => b.status === 'confirmed');

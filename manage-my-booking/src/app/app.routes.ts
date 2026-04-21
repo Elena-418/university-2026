@@ -31,7 +31,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children:[
       {
-        path: '',
+        path: 'list',
         loadComponent: () =>
               import('./features/booking/booking-list/booking-list.component').then(
                 m => m.BookingListComponent

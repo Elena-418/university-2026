@@ -1,0 +1,14 @@
+<mat-form-field class="booking-search" appearance="outline">
+  <mat-label>Buscar reserva</mat-label>
+  <input
+    matInput
+    [formControl]="searchTerm"
+    placeholder="Buscar"
+  />
+  <mat-icon matPrefix>search</mat-icon>
+  @if (searchTerm.value) {
+    <button mat-icon-button matSuffix (click)="clear()" aria-label="Limpiar búsqueda">
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+</mat-form-field>

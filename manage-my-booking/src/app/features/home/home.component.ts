@@ -24,10 +24,10 @@ export class HomeComponent {
   pnr = '';
   email = '';
 
-  async onSearch(): Promise<void> {
+  onSearch(): void {
     if (this.pnr && this.email) {
       this.auth.login(this.pnr, this.email).pipe(
-        take(1)
+        take(1),
       ).subscribe(() => this.router.navigate(['/booking', this.pnr.toUpperCase()]));
     }
   }

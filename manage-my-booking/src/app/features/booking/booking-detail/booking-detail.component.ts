@@ -3,7 +3,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe, CurrencyPipe, UpperCasePipe } from '@angular/common';
-import { Booking } from '@models/booking.model';
+import { Booking } from '@core/models/booking.model';
 import { BookingStatusPipe } from '@shared/pipes/booking-status.pipe';
 import { FlightDurationPipe } from '@shared/pipes/flight-duration.pipe';
 import { MatCardModule } from '@angular/material/card';
